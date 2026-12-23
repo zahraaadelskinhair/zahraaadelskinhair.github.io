@@ -375,7 +375,8 @@ const PR=[
  ["مجموعة البابونج","عناية يومية لطيفة في البيت للحفاظ على النعومة واللمعان.","#e3bfa6"]
 ];
 const bottle=c=>`<svg class="ic" viewBox="0 0 70 92" aria-hidden="true"><rect x="26" y="4" width="18" height="13" rx="3" fill="#c9a062"/><rect x="12" y="17" width="46" height="71" rx="16" fill="${c}"/><rect x="20" y="40" width="30" height="24" rx="5" fill="#fffaf7" opacity=".9"/><path d="M27 52h16" stroke="${c}" stroke-width="2"/></svg>`;
-const wa=m=>'https://wa.me/201009752570?text='+encodeURIComponent(m);
+const SRC=(()=>{const N={fb:'فيسبوك',ig:'إنستجرام',tt:'تيك توك',wa:'واتساب',qr:'QR في المركز'};let s=null;try{const q=new URLSearchParams(location.search);s=(q.get('src')||q.get('utm_source')||'').toLowerCase();if(!N[s]){const r=document.referrer;s=/facebook|fb\./.test(r)?'fb':/instagram/.test(r)?'ig':/tiktok/.test(r)?'tt':'';}if(N[s])sessionStorage.setItem('src',s);else s=sessionStorage.getItem('src');}catch(e){}return N[s]||'الموقع';})();
+const wa=m=>'https://wa.me/201009752570?text='+encodeURIComponent(m+'\n(من الموقع – '+SRC+')');
 const $=id=>document.getElementById(id);
 const card=o=>`<div class="offer${o.main?' main':''}">${o.main?'<span class="orb"></span>':''}<span class="tag">${o.tag}</span><h3>${o.t}</h3>${o.p?`<div class="pr"><b>${o.p}</b><small>جنيه</small>${o.o?`<s>${o.o}</s>`:''}</div>${o.o?`<span class="save">وفّري ${o.o-o.p} جنيه</span>`:''}`:''}<p>${o.d}</p><a class="btn ${o.main?'gold':''}" href="${wa(o.m)}">احجزي العرض</a></div>`;
 const mains=OFFERS.filter(o=>o.main),rest=OFFERS.filter(o=>!o.main);
