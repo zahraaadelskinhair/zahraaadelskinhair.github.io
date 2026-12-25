@@ -93,7 +93,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
    <div class="acts"><a class="btn gold" data-wa href="https://wa.me/201009752570">احجزي على واتساب</a><a class="btn line" href="#results">شوفي النتائج</a></div>
    <div class="stats">
     <div><b data-n="30">0</b><span>ألف متابعة على فيسبوك</span></div>
-    <div><b data-n="100" data-s="%">0</b><span>توصية من 33 تقييم</span></div>
+    <div><b data-n="10">0</b><span>فيديوهات نتايج حقيقية على الموقع</span></div>
     <div><b data-n="5">0</b><span>أقسام: الشعر، البشرة، الجسم، الأظافر، تجهيز العرائس</span></div>
    </div>
   </div>
@@ -189,12 +189,19 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .rc .tx span{font-size:13.5px;color:#e6c88f}
 .rc .tg{position:absolute;top:14px;inset-inline-start:14px;background:var(--gold2);color:#240c18;font-weight:700;font-size:13px;padding:3px 13px;border-radius:999px;pointer-events:none}
 .rc.on .pl,.rc.on .tx,.rc.on .tg{opacity:0;pointer-events:none}
+.rlf{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.rlf button{font:inherit;font-weight:700;font-size:15px;color:#f6e9ec;background:rgba(255,255,255,.06);border:1px solid rgba(230,200,143,.35);border-radius:999px;padding:9px 20px;min-height:44px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.rlf button:hover{border-color:var(--gold)}
+.rlf button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#240c18;border-color:transparent}
+.rc[hidden]{display:none}
+.rl{margin-top:26px}
 .reels .real{color:#bfa4ad}
 .reels .cta{margin-top:34px}
 @media(max-width:900px){.rl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.rl::-webkit-scrollbar{display:none}.rc{scroll-snap-align:center}}
 </style>
 <section class="reels" id="reels"><div class="w">
- <div class="c rv"><p class="kick">ريلز من شغلنا</p><h2>اتفرجي على النتيجة بالصوت</h2><p class="lead">فيديوهات حقيقية من جوه المركز لعميلات بعد الجلسة. دوسي على أي فيديو يشتغل.</p></div>
+ <div class="c rv"><p class="kick">ريلز من شغلنا</p><h2>اتفرجي على النتيجة بالصوت</h2><p class="lead">فيديوهات حقيقية من جوه المركز لعميلات بعد الجلسة: شعر وبشرة وأظافر. اختاري القسم ودوسي على أي فيديو يشتغل.</p></div>
+ <div class="rlf rv" id="rlf" role="group" aria-label="فلترة الفيديوهات"></div>
  <div class="rl rv" id="rls"></div>
  <p class="real c">النتيجة بتختلف من حالة لحالة حسب طبيعة الشعر والبشرة، وبنحدد الجلسة المناسبة بعد التقييم.</p>
  <div class="c cta"><a class="btn gold" id="rlwa" href="https://wa.me/201009752570">عايزة نتيجة زي دي؟ احجزي على واتساب</a></div>
@@ -276,12 +283,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .rev b{color:var(--hd)}.rev small{display:block;color:var(--mut)}
 .stars{color:var(--gold);letter-spacing:3px;margin-bottom:8px}
 </style>
-<section class="revs"><div class="w">
- <div class="c rv"><p class="kick">آراء العميلات</p><h2>بيقولوا علينا إيه</h2><p class="lead">شوفي آراء العميلات بنفسك على صفحتنا.</p></div>
- <div class="rg rv">
-  <div class="rev"><div class="stars">★★★★★</div><p>عميلاتنا قيّموا الصفحة على فيسبوك، و100% منهم رشّحوا المركز من أصل 33 تقييم.</p><b>تقييمات حقيقية على صفحتنا</b><small><a href="https://www.facebook.com/zahraaadelskinhair/reviews" style="color:inherit">اقري التقييمات على فيسبوك ←</a></small></div>
- </div>
-</div></section>
+
 
 <style>
 .steps{background:var(--bg)}
@@ -376,10 +378,10 @@ footer img{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin
 <script>
 {
 // ===== العروض: تتعدل هنا أول بأول =====
-const UPDATED="23 ديسمبر 2026";
+const UPDATED="25 ديسمبر 2026";
 const OFFERS=[
  {main:1,tag:"العرض الأقوى",t:"باكدج الشعر الكامل",p:"1500",o:"3000",d:"عناية وتغذية وترطيب للشعر المتوسط في الطول والكثافة. الشعر الأطول أو الأكثف بيتحدد سعره بعد التقييم. العرض لفترة محدودة.",m:"عايزة أحجز باكدج الشعر 1500"},
- {tag:"قبل أي جلسة",t:"تقييم لحالة شعرك أو بشرتك",d:"بنشوف حالتك الأول ونقولك الأنسب ليكي، عشان تدفعي في اللي محتاجاه بس.",m:"عايزة أحجز تقييم لحالتي"},
+ {tag:"مجاني",t:"الكشف على فروة الراس",d:"بنبص على شعرك وفروة راسك من غير أي مقابل، وبعدها نقولك محتاجة إيه بالظبط والجلسة المناسبة.",m:"عايزة أحجز كشف فروة الراس المجاني"},
  {tag:"للعرائس",t:"باكدج تجهيز العروسة",d:"شعر وبشرة وجسم وأظافر في برنامج واحد قبل الفرح. اسألي على التفاصيل.",m:"عايزة أسأل على باكدج العروسة"}
 ];
 const RES=[
@@ -393,6 +395,7 @@ const MQ=["بروتين وكيراتين","تنظيف بشرة","OxyGeneo","تر
 const FAQ=[
  ["المركز للسيدات بس؟","أيوه، Zahraa Adel Skin & Hair للسيدات فقط، والمكان كله ستات."],
  ["أعرف السعر إزاي؟","أسعار الشعر بتختلف حسب الطول والكثافة والحالة. ابعتيلنا صورة لشعرك على واتساب ونقولك السعر والعرض المناسب."],
+ ["الكشف بكام؟","الكشف على فروة الراس عندنا مجاني. بنبص على شعرك وفروة راسك، وبعدها نقولك محتاجة إيه وسعر الجلسة."],
  ["لازم أحجز قبلها؟","يفضّل تحجزي على واتساب عشان نثبتلك ميعاد ومتستنيش."],
  ["المواعيد إمتى؟","من السبت للخميس من 11 الصبح لحد 9 بالليل، والجمعة إجازة."],
  ["المكان فين بالظبط؟","طوخ، شارع حمام السباحة، برج الزعيم أعلى الزعيم للأجهزة الكهربائية، الدور التالت، أمام مدرسة السد العالي. مدخل البرج تاني بوابة يمين داخل الشارع."]
@@ -427,13 +430,22 @@ $('offs').innerHTML=mains.map(card).join('')+`<div class="side">${rest.map(card)
 $('upd').textContent=UPDATED;
 $('res').innerHTML=RES.map(r=>`<div class="vc"><video src="${r.v}.mp4" poster="${r.v}.jpg" muted loop playsinline preload="none"></video><span class="tg">${r.tg}</span><div class="cap"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
 const RL=[
- {v:"r_skin",t:"8 خطوات لبشرة منوّرة",d:"جلسة تنظيف بشرة كاملة",tg:"بشرة"},
- {v:"r_hair",t:"نسينا نصوّر «قبل»..",d:"بس النتيجة بتتكلم",tg:"شعر"},
- {v:"r_ba",t:"ده نفس الشعر؟",d:"من مموج ومنفوش لناعم ولامع",tg:"قبل وبعد"},
- {v:"r_trans",t:"مش هتصدقي إنه نفس الشعر",d:"من هيشان لشعر مفرود",tg:"قبل وبعد"}
+ {v:"r_nails",t:"أول عميلة في ركن الأظافر",d:"تركيب وجِل ولون ورسمة ورد",tg:"جديد • أظافر",c:"nail"},
+ {v:"r_silky",t:"من هايش لناعم",d:"اختبار خصلة وفرد من غير فورمالين",tg:"قبل وبعد",c:"hair"},
+ {v:"r_shams",t:"هل أي فرد ينفع لأي شعر؟",d:"زهراء عادل على قناة الشمس",tg:"قناة الشمس",c:"talk"},
+ {v:"r_skin",t:"8 خطوات لبشرة منوّرة",d:"جلسة تنظيف بشرة كاملة",tg:"بشرة",c:"skin"},
+ {v:"r_session",t:"إيه اللي اتعمل في الجلسة دي؟",d:"نتيجة من جوه المركز",tg:"شعر",c:"hair"},
+ {v:"r_ba",t:"ده نفس الشعر؟",d:"من مموج ومنفوش لناعم ولامع",tg:"قبل وبعد",c:"hair"},
+ {v:"r_nofilter",t:"ده مش فلتر",d:"اللمعة دي بعد الجلسة على طول",tg:"شعر",c:"hair"},
+ {v:"r_frizzy",t:"شعري منفوش ومش راضي يتفرد",d:"الفرد المناسب لطبيعة شعرك",tg:"شعر",c:"hair"},
+ {v:"r_trans",t:"مش هتصدقي إنه نفس الشعر",d:"من هيشان لشعر مفرود",tg:"قبل وبعد",c:"hair"},
+ {v:"r_hair",t:"نسينا نصوّر «قبل»",d:"بس النتيجة بتتكلم",tg:"شعر",c:"hair"}
 ];
-$('rls').innerHTML=RL.map(r=>`<div class="rc" role="button" tabindex="0" aria-label="شغّلي فيديو: ${r.t}"><video src="${r.v}.mp4" poster="${r.v}.jpg" playsinline preload="none"></video><div class="pl"><i></i></div><span class="tg">${r.tg}</span><div class="tx"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
+const RLF=[["all","الكل"],["hair","الشعر"],["skin","البشرة"],["nail","الأظافر"],["talk","زهراء بتجاوب"]];
+$('rlf').innerHTML=RLF.map(([k,t],i)=>`<button type="button" data-c="${k}" aria-pressed="${i?'false':'true'}">${t}</button>`).join('');
+$('rls').innerHTML=RL.map(r=>`<div class="rc" data-c="${r.c}" role="button" tabindex="0" aria-label="شغّلي فيديو: ${r.t}"><video src="${r.v}.mp4" poster="${r.v}.jpg" playsinline preload="none"></video><div class="pl"><i></i></div><span class="tg">${r.tg}</span><div class="tx"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
 $('rlwa').href=wa('شوفت الريلز على الموقع وعايزة أحجز');
+$('rlf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;$('rlf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));document.querySelectorAll('#rls .rc').forEach(r=>{const show=c==='all'||r.dataset.c===c;r.hidden=!show;if(!show){const v=r.querySelector('video');v.pause();r.classList.remove('on')}});$('rls').scrollLeft=0});
 document.querySelectorAll('.rc').forEach(c=>{const v=c.querySelector('video');const go=()=>{if(v.paused){document.querySelectorAll('.rc video').forEach(o=>{if(o!==v){o.pause();o.closest('.rc').classList.remove('on')}});v.muted=false;v.controls=true;v.play();c.classList.add('on')}};c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});v.addEventListener('ended',()=>{c.classList.remove('on');v.controls=false;v.load()})});
 $('svcs').innerHTML=SV.map(([k,t,l])=>`<div class="svc"><svg viewBox="0 0 50 50" aria-hidden="true">${ico[k]}</svg><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('prs').innerHTML=PR.map(([t,d,c])=>`<div class="prod">${bottle(c)}<h3>${t}</h3><p>${d}</p><a href="${wa('عايزة أسأل على '+t)}">اسألي على المنتج ←</a></div>`).join('');
