@@ -198,12 +198,21 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .offer .btn{margin-top:auto;align-self:flex-start}
 .offer:not(.main) .btn{border:1.5px solid var(--hd);color:var(--hd);min-height:46px;margin-top:12px}
 .offer .orb{position:absolute;inset-inline-start:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(230,200,143,.25);box-shadow:0 0 0 30px rgba(230,200,143,.05),0 0 0 60px rgba(230,200,143,.03)}
+.plist{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:30px}
+.plist h3{margin:0 0 4px;font-size:clamp(24px,3vw,30px)}
+.plist .sub{margin:0 0 16px;color:var(--mut)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px dashed var(--line)}
+.prow span{font-weight:600}
+.prow b{font-family:Amiri,serif;font-size:30px;color:var(--hd);white-space:nowrap}
+.prow b small{font-size:16px;margin-inline-start:4px}
+.plist .btn{margin-top:18px;border:1.5px solid var(--hd);color:var(--hd);min-height:46px}
 .upd{margin-top:18px;color:var(--mut);font-size:14.5px}
 @media(max-width:860px){.ogrid{grid-template-columns:1fr}}
 </style>
 <section class="offers" id="offers"><div class="w">
  <div class="c rv"><p class="kick">عروض الشهر</p><h2>عروض Zahraa Adel</h2><p class="lead">عروض بتتجدد أول بأول. احجزي مكانك على واتساب قبل ما الأماكن تخلص.</p></div>
  <div class="ogrid rv" id="offs"></div>
+ <div class="plist rv" id="skinp"></div>
  <p class="upd c">آخر تحديث للعروض: <span id="upd"></span></p>
 </div></section>
 <style>
@@ -378,12 +387,15 @@ footer img{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin
 <script>
 {
 // ===== العروض: تتعدل هنا أول بأول =====
-const UPDATED="25 ديسمبر 2026";
+const UPDATED="28 ديسمبر 2026";
 const OFFERS=[
  {main:1,tag:"العرض الأقوى",t:"باكدج الشعر الكامل",p:"1500",o:"3000",d:"عناية وتغذية وترطيب للشعر المتوسط في الطول والكثافة. الشعر الأطول أو الأكثف بيتحدد سعره بعد التقييم. العرض لفترة محدودة.",m:"عايزة أحجز باكدج الشعر 1500"},
  {tag:"مجاني",t:"الكشف على فروة الراس",d:"بنبص على شعرك وفروة راسك من غير أي مقابل، وبعدها نقولك محتاجة إيه بالظبط والجلسة المناسبة.",m:"عايزة أحجز كشف فروة الراس المجاني"},
+ {tag:"خصم 50%",t:"باقي جلسات الشعر",d:"خصم 50% على كل جلسات الشعر التانية. جلسات التساقط والترميم بتتحدد بعد الكشف المجاني على فروة الراس.",m:"عايزة أعرف أسعار جلسات الشعر بالخصم"},
+ {tag:"عرض الصحاب",t:"تعالي إنتي وصاحبتك",d:"احجزي إنتي وصاحبتك أو أختك، وكل واحدة فيكم تاخد خصم 50%.",m:"عايزة أحجز عرض الصحاب أنا وصاحبتي"},
  {tag:"للعرائس",t:"باكدج تجهيز العروسة",d:"شعر وبشرة وجسم وأظافر في برنامج واحد قبل الفرح. اسألي على التفاصيل.",m:"عايزة أسأل على باكدج العروسة"}
 ];
+const SKIN=[["تنظيف متقدم","100"],["تنظيف عميق","200"],["تنظيف VIP","300"],["الجلسة الملكية","400"],["جلسة OxyGeneo للنضارة","450"]];
 const RES=[
  {v:"a1",t:"من هيشان لشعر حرير",d:"فرد وعناية لشعر مجعد ومنفوش",tg:"شعر"},
  {v:"s2",t:"بشرة صافية ومنوّرة",d:"النتيجة في آخر جلسة تنظيف البشرة",tg:"بشرة"},
@@ -394,7 +406,7 @@ const RES=[
 const MQ=["بروتين وكيراتين","تنظيف بشرة","OxyGeneo","ترميم الشعر","تقوية الشعر","حمام مغربي","مانيكير وباديكير","تجهيز العرائس"];
 const FAQ=[
  ["المركز للسيدات بس؟","أيوه، Zahraa Adel Skin & Hair للسيدات فقط، والمكان كله ستات."],
- ["أعرف السعر إزاي؟","أسعار الشعر بتختلف حسب الطول والكثافة والحالة. ابعتيلنا صورة لشعرك على واتساب ونقولك السعر والعرض المناسب."],
+ ["أعرف السعر إزاي؟","أسعار جلسات البشرة مكتوبة فوق في العروض وتبدأ من 100 جنيه. أسعار الشعر بتختلف حسب الطول والكثافة والحالة، ابعتيلنا صورة لشعرك على واتساب ونقولك السعر والعرض المناسب."],
  ["الكشف بكام؟","الكشف على فروة الراس عندنا مجاني. بنبص على شعرك وفروة راسك، وبعدها نقولك محتاجة إيه وسعر الجلسة."],
  ["لازم أحجز قبلها؟","يفضّل تحجزي على واتساب عشان نثبتلك ميعاد ومتستنيش."],
  ["المواعيد إمتى؟","من السبت للخميس من 11 الصبح لحد 9 بالليل، والجمعة إجازة."],
@@ -426,6 +438,7 @@ const wa=m=>'https://wa.me/201009752570?text='+encodeURIComponent(m+'\n(من ا�
 const $=id=>document.getElementById(id);
 const card=o=>`<div class="offer${o.main?' main':''}">${o.main?'<span class="orb"></span>':''}<span class="tag">${o.tag}</span><h3>${o.t}</h3>${o.p?`<div class="pr"><b>${o.p}</b><small>جنيه</small>${o.o?`<s>${o.o}</s>`:''}</div>${o.o?`<span class="save">وفّري ${o.o-o.p} جنيه</span>`:''}`:''}<p>${o.d}</p><a class="btn ${o.main?'gold':''}" href="${wa(o.m)}">احجزي العرض</a></div>`;
 const mains=OFFERS.filter(o=>o.main),rest=OFFERS.filter(o=>!o.main);
+$('skinp').innerHTML=`<h3>أسعار جلسات البشرة</h3><p class="sub">وبنقولك الجلسة الأنسب لبشرتك لما نشوفها.</p>${SKIN.map(([n,v])=>`<div class="prow"><span>${n}</span><b>${v}<small>جنيه</small></b></div>`).join('')}<a class="btn" href="${wa('عايزة أحجز جلسة بشرة')}">احجزي جلسة البشرة</a>`;
 $('offs').innerHTML=mains.map(card).join('')+`<div class="side">${rest.map(card).join('')}</div>`;
 $('upd').textContent=UPDATED;
 $('res').innerHTML=RES.map(r=>`<div class="vc"><video src="${r.v}.mp4?v=3" poster="${r.v}.jpg" muted loop playsinline preload="none"></video><span class="tg">${r.tg}</span><div class="cap"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
