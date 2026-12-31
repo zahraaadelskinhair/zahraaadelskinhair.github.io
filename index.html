@@ -139,7 +139,7 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(max-width:900px){.rl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.rl::-webkit-scrollbar{display:none}.rc{scroll-snap-align:center}}
 </style>
 <section class="reels" id="reels"><div class="w">
- <div class="c rv"><p class="kick">نتايج حقيقية من المركز</p><h2>شوفي شغلنا بعينك</h2><p class="lead">فيديوهات حقيقية من جوه المركز لعميلات بعد الجلسة: شعر وبشرة وأظافر. اختاري القسم ودوسي على أي فيديو يشتغل.</p></div>
+ <div class="c rv"><p class="kick">نتايج حقيقية من المركز</p><h2>شوفي شغلنا بعينك</h2><p class="lead">جولة في فرعنا الجديد، وفيديوهات حقيقية من جوه المركز لعميلات بعد الجلسة: شعر وبشرة وأظافر. اختاري القسم ودوسي على أي فيديو يشتغل.</p></div>
  <div class="rlf rv" id="rlf" role="group" aria-label="فلترة الفيديوهات"></div>
  <div class="rl rv" id="rls"></div>
  <p class="real c">النتيجة بتختلف من حالة لحالة حسب طبيعة الشعر والبشرة، وبنحدد الجلسة المناسبة بعد التقييم.</p>
@@ -450,6 +450,8 @@ $('offs').innerHTML=mains.map(card).join('')+`<div class="side">${rest.map(card)
 $('upd').textContent=UPDATED;
 $('res').innerHTML=RES.map(r=>`<div class="vc"><video src="${r.v}.mp4?v=3" poster="${r.v}.jpg" muted loop playsinline preload="none"></video><span class="tg">${r.tg}</span><div class="cap"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
 const RL_ALL=[
+ {p:"2026-12-31",v:"r_today",t:"النهارده افتتاح فرعنا الجديد",d:"برج الزعيم – طوخ، وفيه سحب على هدايا",tg:"الافتتاح",c:"place"},
+ {p:"2026-12-30",v:"r_opening",t:"حكايتنا من أول يوم",d:"من التعلّم والتعب لحد ما الحلم بقى مكان",tg:"الافتتاح",c:"place"},
  {p:"2026-12-29",v:"r_shine",t:"جت وشعرها هايش وكثيف",d:"وده شكله بعد الجلسة",tg:"قبل وبعد",c:"hair"},
  {p:"2026-12-31",v:"r_hair",t:"نسينا نصوّر «قبل»",d:"بس النتيجة بتتكلم",tg:"شعر",c:"hair"},
  {p:"2026-12-30",v:"r_silky",t:"من هايش لناعم",d:"اختبار خصلة وفرد من غير فورمالين",tg:"قبل وبعد",c:"hair"},
@@ -469,9 +471,11 @@ const RL_ALL=[
 const RL_NOW=new Date(Date.now()+2*3600e3-21*3600e3).toISOString().slice(0,10);
 const RL_DONE=RL_ALL.filter(r=>r.p<=RL_NOW).sort((a,b)=>b.p.localeCompare(a.p));
 const RL_SOON=RL_ALL.filter(r=>r.p>RL_NOW&&r.p<"2027-01-01").sort((a,b)=>a.p.localeCompare(b.p));
-const RL=[...RL_DONE,...RL_SOON].map((r,i)=>i===0?{...r,tg:"جديد • "+r.tg}:r);
-$('rlcount').dataset.n=RL.length;
-const RLF=[["all","الكل"],["hair","الشعر"],["skin","البشرة"],["nail","الأظافر"],["talk","زهراء بتجاوب"]];
+// الريل المثبت: جولة الفرع الجديد بيفضل دايمًا أول ريل
+const RL_PIN=[{v:"r_tour",t:"جولة في فرعنا الجديد",d:"الاستقبال والباديكير والجاكوزي وأوضة البشرة والشعر",tg:"📌 المكان من جوه",c:"place"}];
+const RL=[...RL_PIN,...[...RL_DONE,...RL_SOON].map((r,i)=>i===0?{...r,tg:"جديد • "+r.tg}:r)];
+$('rlcount').dataset.n=RL.filter(r=>r.c!=='place').length;
+const RLF=[["all","الكل"],["place","المركز"],["hair","الشعر"],["skin","البشرة"],["nail","الأظافر"],["talk","زهراء بتجاوب"]];
 $('rlf').innerHTML=RLF.map(([k,t],i)=>`<button type="button" data-c="${k}" aria-pressed="${i?'false':'true'}">${t}</button>`).join('');
 $('rls').innerHTML=RL.map(r=>`<div class="rc" data-c="${r.c}" role="button" tabindex="0" aria-label="شغّلي فيديو: ${r.t}"><video src="${r.v}.mp4?v=3" poster="${r.v}.jpg?v=3" playsinline preload="none"></video><div class="pl"><i></i></div><span class="tg">${r.tg}</span><div class="tx"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
 $('rlwa').href=wa('شوفت الريلز على الموقع وعايزة أحجز');
