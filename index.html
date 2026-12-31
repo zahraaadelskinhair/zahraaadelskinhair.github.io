@@ -172,6 +172,17 @@ header .btn{min-height:44px;padding:8px 20px;font-size:15px}
 .prow b{font-family:Amiri,serif;font-size:30px;color:var(--hd);white-space:nowrap}
 .prow b small{font-size:16px;margin-inline-start:4px}
 .plist .btn{margin-top:18px;border:1.5px solid var(--hd);color:var(--hd);min-height:46px}
+.sk{border-top:1px dashed var(--line)}
+.sk summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary span{font-weight:700;display:flex;align-items:center;gap:10px}
+.sk summary span i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);display:inline-grid;place-items:center;font-style:normal;font-size:14px;color:var(--hd);transition:transform .25s}
+.sk[open] summary span i{transform:rotate(45deg)}
+.sk summary b{font-family:Amiri,serif;font-size:30px;color:var(--hd);white-space:nowrap}
+.sk summary b small{font-size:16px;margin-inline-start:4px}
+.sk ol{margin:0 0 16px;padding-inline-start:22px;color:var(--mut);line-height:1.9}
+.sk ol li::marker{color:var(--gold);font-weight:700}
+.sk .inc{display:inline-block;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--hd);background:rgba(230,200,143,.25);border-radius:999px;padding:3px 12px}
 .upd{margin-top:18px;color:var(--mut);font-size:14.5px}
 @media(max-width:860px){.ogrid{grid-template-columns:1fr}}
 </style>
@@ -402,7 +413,13 @@ const OFFERS=[
  {tag:"عرض الصحاب",t:"تعالي إنتي وصاحبتك",d:"احجزي إنتي وصاحبتك أو أختك، وكل واحدة فيكم تاخد خصم 50%.",m:"عايزة أحجز عرض الصحاب أنا وصاحبتي"},
  {tag:"للعرائس",t:"باكدج تجهيز العروسة",d:"شعر وبشرة وجسم وأظافر في برنامج واحد قبل الفرح. اسألي على التفاصيل.",m:"عايزة أسأل على باكدج العروسة"}
 ];
-const SKIN=[["تنظيف متقدم","100"],["تنظيف عميق","200"],["تنظيف VIP","300"],["الجلسة الملكية","400"],["جلسة OxyGeneo للنضارة","450"]];
+const SKIN=[
+ ["تنظيف متقدم","100","",["تنظيف وتحضير البشرة بالغسول المناسب لنوعها","تنظيف الوايت هيدز والبلاك هيدز","ديرما بلاننج لإزالة الشعر الوبري والجلد الميت","سكراب وماسك حسب نوع بشرتك (دهنية، مختلطة، عادية، جافة)","قفل البشرة بالسيرم المناسب"]],
+ ["تنظيف عميق","200","كل خطوات التنظيف المتقدم، وكمان:",["ماسكات وسيرامات أكتر حسب طبيعة بشرتك","جهاز الهيدروفيشيال","الهاي فريكوانسي لو بشرتك محتاجاه"]],
+ ["تنظيف VIP","300","نفس خطوات التنظيف العميق، وكمان:",["ماسكات وسيرامات أكتر","أعلى خامات عندنا"]],
+ ["الجلسة الملكية","400","كل الخطوات اللي فاتت، وكمان:",["عناية بالشفايف","عناية بمنطقة العيون","أعلى خامات في الماسكات"]],
+ ["جلسة OxyGeneo للنضارة","450","خطوات التنظيف المتقدم، وكمان:",["كبسولة الأوكسجينيو بنختارها حسب مشكلة بشرتك","للنضارة والتفتيح"]]
+];
 const RES=[
  {v:"a1",t:"من هيشان لشعر حرير",d:"فرد وعناية لشعر مجعد ومنفوش",tg:"شعر"},
  {v:"s2",t:"بشرة صافية ومنوّرة",d:"النتيجة في آخر جلسة تنظيف البشرة",tg:"بشرة"},
@@ -445,7 +462,7 @@ const wa=m=>'https://wa.me/201009752570?text='+encodeURIComponent(m+'\n(من ا�
 const $=id=>document.getElementById(id);
 const card=o=>`<div class="offer${o.main?' main':''}">${o.main?'<span class="orb"></span>':''}<span class="tag">${o.tag}</span><h3>${o.t}</h3>${o.p?`<div class="pr"><b>${o.p}</b><small>جنيه</small>${o.o?`<s>${o.o}</s>`:''}</div>${o.o?`<span class="save">وفّري ${o.o-o.p} جنيه</span>`:''}`:''}<p>${o.d}</p><a class="btn ${o.main?'gold':''}" href="${wa(o.m)}">احجزي العرض</a></div>`;
 const mains=OFFERS.filter(o=>o.main),rest=OFFERS.filter(o=>!o.main);
-$('skinp').innerHTML=`<h3>أسعار جلسات البشرة</h3><p class="sub">وبنقولك الجلسة الأنسب لبشرتك لما نشوفها.</p>${SKIN.map(([n,v])=>`<div class="prow"><span>${n}</span><b>${v}<small>جنيه</small></b></div>`).join('')}<a class="btn" href="${wa('عايزة أحجز جلسة بشرة')}">احجزي جلسة البشرة</a>`;
+$('skinp').innerHTML=`<h3>أسعار جلسات البشرة وخطواتها</h3><p class="sub">دوسي على أي جلسة تشوفي بيتعمل فيها إيه، وبنقولك الأنسب لبشرتك لما نشوفها.</p>${SKIN.map(([n,v,inc,st],i)=>`<details class="sk"${i?'':' open'}><summary><span><i>+</i>${n}</span><b>${v}<small>جنيه</small></b></summary>${inc?`<span class="inc">${inc}</span>`:''}<ol>${st.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('')}<a class="btn" href="${wa('عايزة أحجز جلسة بشرة')}">احجزي جلسة البشرة</a>`;
 $('offs').innerHTML=mains.map(card).join('')+`<div class="side">${rest.map(card).join('')}</div>`;
 $('upd').textContent=UPDATED;
 $('res').innerHTML=RES.map(r=>`<div class="vc"><video src="${r.v}.mp4?v=3" poster="${r.v}.jpg" muted loop playsinline preload="none"></video><span class="tg">${r.tg}</span><div class="cap"><b>${r.t}</b><span>${r.d}</span></div></div>`).join('');
