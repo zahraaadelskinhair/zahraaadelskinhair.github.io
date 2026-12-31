@@ -472,7 +472,7 @@ const RL_NOW=new Date(Date.now()+2*3600e3-21*3600e3).toISOString().slice(0,10);
 const RL_DONE=RL_ALL.filter(r=>r.p<=RL_NOW).sort((a,b)=>b.p.localeCompare(a.p));
 const RL_SOON=RL_ALL.filter(r=>r.p>RL_NOW&&r.p<"2027-01-01").sort((a,b)=>a.p.localeCompare(b.p));
 // الريل المثبت: جولة الفرع الجديد بيفضل دايمًا أول ريل
-const RL_PIN=[{v:"r_tour",t:"جولة في فرعنا الجديد",d:"الاستقبال والباديكير والجاكوزي وأوضة البشرة والشعر",tg:"📌 المكان من جوه",c:"place"}];
+const RL_PIN=[{v:"r_place",t:"جولة في فرعنا الجديد",d:"الاستقبال والباديكير والجاكوزي وأوضة البشرة والشعر",tg:"📌 المكان من جوه",c:"place"}];
 const RL=[...RL_PIN,...[...RL_DONE,...RL_SOON].map((r,i)=>i===0?{...r,tg:"جديد • "+r.tg}:r)];
 $('rlcount').dataset.n=RL.filter(r=>r.c!=='place').length;
 const RLF=[["all","الكل"],["place","المركز"],["hair","الشعر"],["skin","البشرة"],["nail","الأظافر"],["talk","زهراء بتجاوب"]];
